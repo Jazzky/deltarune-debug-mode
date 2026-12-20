@@ -23,7 +23,6 @@ while (_reg.Success) {
 if (falseEnemies.Count != 0)
 {
 	foreach (string falseEnemy in falseEnemies) {
-		Console.WriteLine($"Removing {falseEnemy}...");
 		_encounter_code = Regex.Replace(_encounter_code, falseEnemy, "-4");
 	}
 
