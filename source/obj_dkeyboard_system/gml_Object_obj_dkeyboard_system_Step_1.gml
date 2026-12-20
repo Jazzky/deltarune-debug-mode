@@ -1,3 +1,8 @@
+if (!reading_kb && !back_read_this_frame)
+	exit;
+
+back_read_this_frame = false;
+
 function _read_kb_key()
 {
 	for (var i = 0; i < nb_special_keys; i++) {
@@ -5,29 +10,27 @@ function _read_kb_key()
 		if (!keyboard_check_pressed(key))
 			continue;
 
-		pressing_special = true;
 		return (key);
 	}
 
 	if (pressing_special) {
 		if (keyboard_check(current_key))
 			return (current_key);
-
-		pressing_special = false;
 	}
 
-	var keyboard_strlen = string_length(keyboard_string);
-	if (keyboard_strlen == 0) {
+	var last_key = keyboard_lastchar;
+	if (last_key == vk_nokey) {
 		return (undefined);
 	}
 
-	var newchar = ord(string_char_at(keyboard_string, 1));
-	return (newchar);
+	return (last_key);
 }
 
 
 var pressed_key = _read_kb_key();
-keyboard_string = "";
+if (pressed_key == current_key)
+	update_hold_timer();
+
 set_pressed_key(pressed_key);
 
 if (!reading_kb)
@@ -35,7 +38,7 @@ if (!reading_kb)
 
 if (scr_debug() && keyboard_check_pressed(vk_control))
 {
-	scr_debug_print("Text = " + text + ", len = " + string(text_len) + ", cursor_pos = " + string(cursor_pos));
+	; // Info stuff for when reading ig
 }
 
 if (dkeyboard_check_shortcut())

@@ -3,10 +3,14 @@
 importGroup.QueueAppend("gml_Object_obj_encounterbasic_Create_0",
 "global.dfight_opt_target_all = false");
 
-if (chapter == 1 || chapter == 2 || chapter == 5)
+if (chapter <= 2 || chapter == 5)
 {
 
-importGroup.QueueFindReplace("gml_Object_obj_heroparent_Alarm_1",
+string _damage_code = "gml_Object_obj_heroparent_Alarm_1";
+if (chapter >= 5)
+    _damage_code = "gml_Object_obj_heroparent_Step_0";
+
+importGroup.QueueFindReplace(_damage_code,
 "global.monsterhp[global.chartarget[myself]] -= damage;",
 @"caster = myself;
 dutils_damage_enemy(global.chartarget[myself], damage);

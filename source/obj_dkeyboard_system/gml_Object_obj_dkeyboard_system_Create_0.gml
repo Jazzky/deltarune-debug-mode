@@ -10,6 +10,7 @@ init_kb = function ()
 
 	// Not that important stuff
 	key_timing = 0;
+	back_read_this_frame = false;
 	key_timing_threshold = 10;
 	cursor_pos = 0;
 	is_selecting = false;
@@ -116,17 +117,36 @@ erase_cursor = function()
 	cursor_pos = erase_start;
 }
 
+update_hold_timer = function(arg0=undefined)
+{
+	var new_timer = arg0;
+
+	if (new_timer == undefined)
+		key_timing++;
+	else {
+		key_timing = new_timer;
+	}
+}
+
 set_pressed_key = function(arg0)
 {
 	var new_key = arg0;
 
-	if (new_key != current_key) {
-		current_key = new_key;
-		key_timing = 0;
+	if (new_key == current_key)
+		exit;
+
+	pressing_special = false;
+	for (var i = 0; i < nb_special_keys; i++) {
+		var key = special_keys[i];
+
+		if (new_key != key)
+			continue;
+		pressing_special = true;
+		break;
 	}
-	else {
-		key_timing++;
-	}
+
+	current_key = new_key;
+	update_hold_timer(0);
 }
 
 get_next_cursor_pos = function(arg0)
@@ -238,7 +258,12 @@ key_pressed = function(arg0)
 	if (!keyboard_check(key))
 		return (false);
 
-	return (valid_key_input());
+	if (key != current_key)
+		set_pressed_key(key);
+
+	back_read_this_frame = true;
+	var is_pressed = keyboard_check_pressed(key);
+	return (is_pressed || valid_key_input());
 }
 
 kbcopy_text = function(arg0)
