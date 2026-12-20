@@ -34,12 +34,12 @@ function dmenu_state_update_dsave_metadata()
 		default_text = dstr("Enter category", "Entrer catégorie");
 	
 
-	var cur_btn = dkeyboard_texts[0];
-	if (cur_btn == "")
-		cur_btn = default_text;
+	var ipt_text = dkeyboard_texts[0];
+	if (ipt_text == "")
+		ipt_text = default_text;
 	
 	var _max_width = 25;
-	var boxed_string = dutils_boxbound_string(dbuttons_2d[0][0].text, _max_width);
+	var boxed_string = dutils_boxbound_string(ipt_text, _max_width);
 	dbuttons_2d[0][0].text = boxed_string;
 
 	var is_multiline = string_count("\n", boxed_string);

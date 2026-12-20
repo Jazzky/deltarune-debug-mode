@@ -6,7 +6,7 @@ function scr_debug_print_persistent(arg0, arg1)
     if (!instance_exists(obj_debug_gui_persistent))
     {
         instance_create(__view_get(e__VW.XView, 0) + 10, __view_get(e__VW.YView, 0) + 10, obj_debug_gui_persistent);
-        obj_debug_gui_persistent.depth = -9999;
+        obj_debug_gui_persistent.depth = dutils_get_debug_depth("dprint_pers");
     }
     
     var search_key = string(arg0) + ":";

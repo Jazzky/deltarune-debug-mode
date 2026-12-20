@@ -1,6 +1,9 @@
-message[0] = "";
 debugmessage = "";
-timer[0] = 90;
-newtext = "";
-messagecount = 0;
-totaltimer = 0;
+_timer = 90;
+_debug_y = 0;
+
+with (obj_debug_gui)
+{
+	_debug_y++;
+}
+_debug_y = 0;
