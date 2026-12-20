@@ -8,9 +8,15 @@ function dutils_get_kb_text()
 	return (obj_dkeyboard_system.get_text());
 }
 
-function dutils_set_kb_text(arg0)
+function dutils_set_kb_text(arg0, arg1=undefined)
 {
-	obj_dkeyboard_system.set_text(arg0);
+	var new_text = arg0;
+	var cursor_pos = arg1;
+
+	obj_dkeyboard_system.set_text(new_text);
+	if (cursor_pos != undefined) {
+		dutils_set_kb_cursor(cursor_pos);
+	}
 }
 
 

@@ -123,7 +123,7 @@ function dconsole_exec(arg0)
 	
 	command = dconsole_fetch_function(argv[0]);
 	if (command == undefined) {
-		scr_derror_print("Error: unknown command '" + argv[0] + "'");
+		scr_debug_print("Error: unknown command '" + argv[0] + "'");
 		return (1);
 	}
 

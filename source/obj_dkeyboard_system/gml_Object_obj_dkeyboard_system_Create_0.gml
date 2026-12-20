@@ -250,6 +250,11 @@ reset_selected_ranges = function()
 key_pressed = function(arg0)
 {
 	var key = arg0;
+
+	if (back_read_this_frame == true) {
+		return (key == current_key);
+	}
+
 	var ipt_type = typeof(key);
 
 	if (ipt_type == "string")
@@ -310,7 +315,12 @@ toggle_kb = function(arg0=undefined)
 
 set_cursor_pos = function(arg0=cursor_pos)
 {
-	cursor_pos = clamp(arg0, 0, text_len);
+	var new_pos = arg0;
+
+	if (new_pos < 0)
+		new_pos = text_len - (new_pos + 1);
+
+	cursor_pos = clamp(new_pos, 0, text_len);
 	selected_range_origin = cursor_pos;
 }
 

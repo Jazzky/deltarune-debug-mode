@@ -18,6 +18,6 @@ function dinit_debug_mode()
 	dinit_commands();
 	instance_create(0, 0, obj_dkeyboard_system);
 
-    instance_create_depth(0, 0, -99999, obj_dconsole_system);
-    instance_create(0, 0, obj_dmenu_system);
+    instance_create_depth(0, 0, dutils_get_debug_depth("dconsole"), obj_dconsole_system);
+    instance_create_depth(0, 0, dutils_get_debug_depth("dmenu"), obj_dmenu_system);
 }

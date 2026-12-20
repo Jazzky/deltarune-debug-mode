@@ -1,5 +1,7 @@
-if (!reading_kb && !back_read_this_frame)
+if (!reading_kb && !back_read_this_frame) {
+	set_pressed_key(undefined);
 	exit;
+}
 
 back_read_this_frame = false;
 
@@ -18,16 +20,19 @@ function _read_kb_key()
 			return (current_key);
 	}
 
-	var last_key = keyboard_lastchar;
-	if (last_key == vk_nokey) {
+	var keyboard_strlen = string_length(keyboard_string);
+	if (keyboard_strlen == 0) {
 		return (undefined);
 	}
 
-	return (last_key);
+	var newchar = ord(string_char_at(keyboard_string, 1));
+	return (newchar);
 }
 
 
 var pressed_key = _read_kb_key();
+
+keyboard_string = "";
 if (pressed_key == current_key)
 	update_hold_timer();
 
@@ -56,8 +61,9 @@ for (var i = 0; i < nb_special_keys; i++) {
 	break;
 }
 
-if (is_char)
+if (is_char) {
 	add_text(chr(pressed_key));
+}
 
 else if (pressed_key == vk_left)
 	move_cursor_left();

@@ -23,7 +23,7 @@ function dcmd_fight(argc, argv, flags)
 		_enemy_y += _enemy_y_step / 2;
 
 	_dcmd_start_battle_back();
-	_dcmd_parse_flags(flags);
+	_dcmd_fight_parse_flags(flags);
 	for (myself = 0; myself < nb_enemies; myself++) {
 		var _cur_enemy = enemy_lst[myself];
 		var _enemy_id = _cur_enemy.enemy_id;
@@ -45,6 +45,8 @@ function dcmd_fight(argc, argv, flags)
 		global.monstermakex[myself] = _new_x;
 		global.monstermakey[myself] = _new_y;
 	}
+
+	obj_dconsole_system.deactivate_menu();
 	global.interact = 1;
 	return (0);
 }
@@ -84,7 +86,7 @@ function _dcmd_fight_fetch_enemy(arg0)
 	return (undefined);
 }
 
-function _dcmd_parse_flags(arg0)
+function _dcmd_fight_parse_flags(arg0)
 {
 	var flags = arg0;
 

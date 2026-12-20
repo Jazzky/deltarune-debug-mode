@@ -6,7 +6,7 @@ function scr_debug_print(arg0, arg1 = false)
     }
 
 	var d = instance_create(__view_get(e__VW.XView, 0) + 10, __view_get(e__VW.YView, 0) + 10, obj_debug_gui);
-	d.depth = -99999;
+	d.depth = dutils_get_debug_depth("dprint");
 	d.debugmessage = arg0;
 }
 

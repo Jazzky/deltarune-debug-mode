@@ -20,8 +20,9 @@ if (keyboard_check_pressed(vk_escape))
 
 var _old_text = dinput_text;
 dinput_text = dutils_get_kb_text();
-if (dinput_text != _old_text)
+if (dinput_text != _old_text) {
 	reset_blink();
+}
 
 if (mouse_wheel_up() || keyboard_check_pressed(vk_pageup))
 {
@@ -39,33 +40,23 @@ if (dutils_key_pressed(vk_left) || dutils_key_pressed(vk_right))
 
 if (keyboard_check_pressed(vk_enter))
 {
-	if (dinput_text != "")
-	{
-		array_push(dconsole_log, dconsole_prefix + dinput_text);
-		array_push(dconsole_history, dinput_text);
-		
-		deactivate_menu();
-		scr_dconsole_command(dinput_text);
-		exit;
-		dinput_text = "";
-		sel_history_count = 0;
-		dconsole_scroll = 0;
-		reset_blink();
-	}
+	exec_command();
 }
 
-if (dutils_key_pressed(vk_up) || dutils_key_pressed(vk_down))
+var _down = dutils_key_pressed(vk_down);
+var _up = dutils_key_pressed(vk_up);
+if (_up || _down)
 {
 	var _len = array_length(dconsole_history);
-	var _to_add = dutils_key_pressed(vk_down) ? 1 : -1;
+	var _to_add = _down ? 1 : -1;
 	
 	sel_history_count += _to_add;
-	if (sel_history_count < 0 || sel_history_count == _len)
+	if (sel_history_count < 0 || sel_history_count == _len) {
 		sel_history_count -= _to_add;
+	}
 	else {
-		var _entry = _len - sel_history_count;
-		dinput_text = dconsole_history[_entry];
-		dutils_set_kb_text(dinput_text);
+		dinput_text = dconsole_history[sel_history_count];
+		dutils_set_kb_text(dinput_text, -1);
 		reset_blink();
 	}
 }
