@@ -35,7 +35,7 @@ function dmenu_ymove_common_2d()
 	if (dkeys_helper != 0)
 		exit;
 
-	var to_add = (down_held) ? -1 : 1;
+	var to_add = (down_held) ? 1 : -1;
 	var y_size = array_length(dbuttons_2d);
 
 	dvertical_index += to_add;

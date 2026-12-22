@@ -22,6 +22,7 @@ dmenu_init_flags();
 dmenu_init_global_changer();
 dmenu_init_dsaves();
 dmenu_init_fight_menu();
+dmenu_init_obj_handler();
 
 dkeyboard_texts = ["", "", "", "", ""];
 

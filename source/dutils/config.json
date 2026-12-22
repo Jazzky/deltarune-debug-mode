@@ -25,6 +25,7 @@
 
 	"arrays/gml_GlobalScript_dutils_array_utils.gml": {},
 	"arrays/gml_GlobalScript_dutils_array_copy.gml": {},
+	"arrays/gml_GlobalScript_dutils_array_contains.gml": {},
 
 	"objects/gml_GlobalScript_dutils_get_debug_depth.gml": {}
 }

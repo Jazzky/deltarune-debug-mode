@@ -107,6 +107,23 @@ function dmenu_state_update(arg0 = dmenu_state)
 			dmenu_state_update_globals();
             break;
         
+        // Game Obj
+        case "obj_handler":
+            dmenu_state_update_obj_handler();
+            break;
+
+        case "obj_create":
+            dmenu_state_update_obj_create();
+            break;
+
+        case "obj_manager":
+            dmenu_state_update_obj_manager();
+            break;
+
+        case "inst_manager":
+            dmenu_state_update_inst_manager();
+            break;
+
         default:
             dbuttons = [];
             dmenu_box = 0;
@@ -232,6 +249,20 @@ function dmenu_state_interact(arg0 = dmenu_state)
 			dmenu_state_interact_globals();
             break;
         
+        // Game Obj
+        case "obj_handler":
+            dmenu_state_interact_obj_handler();
+            break;
+        case "obj_create":
+            dmenu_state_interact_obj_create();
+            break;
+        case "obj_manager":
+            dmenu_state_interact_obj_manager();
+            break;
+        case "inst_manager":
+            dmenu_state_interact_inst_manager();
+            break;
+
         default:
             snd_play(snd_error);
             scr_debug_print(dstr("Invalid selection!", "Sélection invalide !"));

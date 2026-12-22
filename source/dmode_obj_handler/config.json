@@ -1,0 +1,10 @@
+{
+	"mode": "replace",
+	"dmode_obj_xy/gml_Object_obj_dmode_xy_Create_0.gml": {
+		"create_new": true,
+		"persistent": false
+	},
+	"dmode_obj_xy/gml_Object_obj_dmode_xy_Step_1.gml": {},
+	"dmode_obj_xy/gml_Object_obj_dmode_xy_Draw_0.gml": {},
+	"dmode_obj_xy/gml_Object_obj_dmode_xy_Destroy_0.gml": {}
+}

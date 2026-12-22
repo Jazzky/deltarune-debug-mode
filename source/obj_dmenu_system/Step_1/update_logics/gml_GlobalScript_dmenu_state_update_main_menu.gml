@@ -17,6 +17,9 @@ function dmenu_state_update_main_menu()
 			dmenu_makebt(dstr("Debug save"), "debug_save"),
 			dmenu_makebt(dstr("Fight"), "fight_menu"),
 			dmenu_makebt(dstr("Globals"), "globals_changer")
+		],
+		[
+			dmenu_makebt(dstr("Game Obj"), "obj_handler"),
 		]
 	];
 

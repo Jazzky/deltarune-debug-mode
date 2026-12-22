@@ -12,6 +12,7 @@
         "scr_dstr",
         "scr_debug",
         "debug_save",
+        "dmode_obj_handler",
 		"obj_dkeyboard_system",
 		"dcmd",
         "obj_time",
