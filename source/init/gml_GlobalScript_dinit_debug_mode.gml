@@ -1,10 +1,14 @@
 function dinit_debug_mode()
 {
-	global.debug = 0;
-	global.dlang = "en";
+	if (variable_global_exists("debug_init"))
+		exit;
 
+	global.debug_init = true
+
+	global.dlang = "en";
 	global.dgodmode = 0;
-	global.dpause_dialog = 0;
+	global.fps_speed = 30;
+	global.dpause_dialog = 1;
 	global.dprint_errors = true;
 
 	if (global.chapter == 3)
