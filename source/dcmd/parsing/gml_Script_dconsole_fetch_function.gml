@@ -47,6 +47,15 @@ switch (cmd)
 	case "set_global":
 		return (dcmd_set_global);
 
+	case "gini":
+	case "getini":
+	case "get_ini":
+		return (dcmd_get_ini_val);
+
+	case "setini":
+	case "set_ini":
+		return (dcmd_set_ini_val);
+
 
 
 	// ITEM COMMANDS
