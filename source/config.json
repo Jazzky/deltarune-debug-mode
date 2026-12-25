@@ -1,10 +1,14 @@
 {
     "order": [
 		"register_objects",
-        "init",
-        "scr_debug_print",
         "obj_debug_gui",
+        "scr_debug_print",
 		"dutils",
+		"obj_dkeyboard_system",
+		"dcmd",
+        "obj_dconsole_system",
+		"dkeybinds",
+        "init",
         "obj_debug_xy",
         "obj_debug_windows",
         "scr_debug_fullheal",
@@ -12,8 +16,6 @@
         "scr_dstr",
         "scr_debug",
         "debug_save",
-		"obj_dkeyboard_system",
-		"dcmd",
         "obj_time",
 		"obj_darkcontroller",
         "obj_overworldc",
@@ -26,7 +28,6 @@
         "rhythmgame_debug_keys",
         "battle_dialog_pause",
 		"chapter_fixes",
-        "obj_dconsole_system",
         "obj_dmenu_system"
     ]
 }

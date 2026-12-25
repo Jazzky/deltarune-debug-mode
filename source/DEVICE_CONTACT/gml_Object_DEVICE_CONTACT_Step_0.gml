@@ -1,6 +1,6 @@
 if (global.debug == 1)
 {
-    if (keyboard_check_pressed(vk_backspace))
+    if (dkeybind_pressed("skip_device_contact"))
     {
         global.flag[6] = 0;
         snd_free_all();

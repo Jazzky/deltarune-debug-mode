@@ -4,6 +4,7 @@ function dinit_debug_mode()
 		exit;
 
 	global.debug_init = true
+	global.debug = 1;
 
 	global.dlang = "en";
 	global.dgodmode = 0;
@@ -20,6 +21,7 @@ function dinit_debug_mode()
 	global.dfight_opt_target_all = false;
 
 	dinit_commands();
+	dinit_keybinds();
 	instance_create(0, 0, obj_dkeyboard_system);
 
     instance_create_depth(0, 0, dutils_get_debug_depth("dconsole"), obj_dconsole_system);

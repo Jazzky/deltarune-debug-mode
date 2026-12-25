@@ -1,10 +1,12 @@
-if (!variable_global_exists("dtime"))
+if (!variable_global_exists("dtime")) {
 	global.dtime = 0;
+}
 
 global.dtime++;
+dkeybind_update();
 
 // Debug mode activation
-if (keyboard_check_pressed(vk_f10))
+if (dkeybind_pressed("toggle_dmode"))
 {
     global.debug = !global.debug;
     
@@ -18,7 +20,7 @@ if (keyboard_check_pressed(vk_f10))
 // QOL keybinds
 if (scr_debug() && !dutils_reading_kb())
 {
-    if (keyboard_check_pressed(ord("G")))
+    if (dkeybind_pressed("toggle_godmode"))
     {
 		global.dgodmode = !global.dgodmode;
 
@@ -28,28 +30,42 @@ if (scr_debug() && !dutils_reading_kb())
 			scr_debug_print(dstr("Godmode disabled", "Godmode désactivé"));
     }
     
-    if (keyboard_check_pressed(ord("H"))) {
+    if (dkeybind_pressed("heal_team")) {
         scr_debug_fullheal();
         scr_debug_print(dstr("HP fully restored", "PV restaurés"));
     }
     
-    if (keyboard_check_pressed(ord("L"))) {
+    if (dkeybind_pressed("load_save")) {
         scr_load();
 	}
 
-    if (keyboard_check_pressed(ord("S"))) {
+    if (dkeybind_pressed("save_game")) {
         instance_create(0, 0, obj_savemenu);
 	}
 
-    if (keyboard_check_pressed(ord("R")))
-	{
-		if (keyboard_check(vk_backspace)) {
-			game_restart_true();
+	if (dkeybind_pressed("reload_room")) {
+		audio_stop_all();
+		global.interact = 0;
+		room_restart();
+	}
+
+	if (dkeybind_pressed("restart_game")) {
+		game_restart_true();
+	}
+
+	if (dkeybind_pressed("pause_dialogues")) {
+		global.dpause_dialog = !global.dpause_dialog;
+		if (global.dpause_dialog) {
+			scr_debug_print(dstr(
+				"Dialog autoskip disabled",
+				"Autoskip des dialogues désactivé"
+			));
 		}
 		else {
-			audio_stop_all();
-			global.interact = 0;
-			room_restart();
+			scr_debug_print(dstr(
+				"Dialog autoskip enabled (default)",
+				"Autoskip des dialogues activé (par défault)"
+			));
 		}
 	}
 }
@@ -58,16 +74,13 @@ if (scr_debug() && !dutils_reading_kb())
 // Audio stuff
 if (scr_debug() && !dutils_reading_kb())
 {
-	if (keyboard_check_pressed(ord("M")))
-	{
-		if (keyboard_check(vk_shift)) {
-			audio_stop_all();
-		}
-		else {
-			var _old = audio_get_master_gain(0);
+	if (dkeybind_pressed("mute_game")) {
+		var _old = audio_get_master_gain(0);
+		audio_set_master_gain(0, (_old == 0) ? 1 : 0);
+	}
 
-			audio_set_master_gain(0, (_old == 0) ? 1 : 0);
-		}
+	if (dkeybind_pressed("restart_audio")) {
+		audio_stop_all();
 	}
 }
 
@@ -75,9 +88,9 @@ if (scr_debug() && !dutils_reading_kb())
 // Room changer keys
 if (scr_debug() && !dutils_reading_kb())
 {
-	if (keyboard_check_pressed(vk_insert))
+	if (dkeybind_pressed("goto_next_room"))
 		room_goto_next();
-	else if (keyboard_check_pressed(vk_delete))
+	if (dkeybind_pressed("goto_prev_room"))
 		room_goto_previous();
 }
 
@@ -88,31 +101,21 @@ if (scr_debug() && !dutils_reading_kb())
 	var old_speed = global.fps_speed;
 	var new_speed = old_speed;
 
-    if (keyboard_check_pressed(ord("P")))
+    if (dkeybind_pressed("toggle_1fps"))
     {
-		if (!keyboard_check(vk_alt)) { // Time key
-			new_speed = 30;
-			if (old_speed == 30)
-				new_speed = 1;
-		}
-		else {
-			global.dpause_dialog = !global.dpause_dialog;
-
-			if (global.dpause_dialog)
-				scr_debug_print(dstr("Dialog autoskip disabled", "Autoskip des dialogues désactivé"));
-			else
-				scr_debug_print(dstr("Dialog autoskip enabled (default)", "Autoskip des dialogues activé (par défault)"));
-		}
+		new_speed = 30;
+		if (old_speed == 30)
+			new_speed = 1;
     }
 
-	if (keyboard_check_pressed(192))
+	if (dkeybind_pressed("toggle_fastfps"))
 	{
 		new_speed = 30;
 		if (old_speed == 30)
 			new_speed = 150 - (140 * keyboard_check(vk_control));
 	}
 
-    if (keyboard_check_pressed(ord("O")))
+    if (dkeybind_pressed("toggle_fps"))
     {
 		new_speed = 30;
 		if (old_speed == 30)
@@ -127,3 +130,11 @@ if (scr_debug() && !dutils_reading_kb())
 	}
 }
 room_speed = global.fps_speed;
+
+
+// Mouse stuff
+if (scr_debug() && !dutils_reading_kb())
+{
+	if (dkeybind_pressed("toggle_debugxy") && global.chapter != 1)
+		instance_create(0, 0, obj_debug_xy);
+}

@@ -1,0 +1,15 @@
+{
+	"gml_GlobalScript_dcmd_fight.gml": {},
+	"extra/gml_GlobalScript_scr_monster_add.gml": {
+		"mode": "replace"
+	},
+	"extra/fix_textbox_timing.csx": {},
+	"extra/fix_enemy_crashes.csx": {},
+	"extra/allow_more_monsters_chap1.csx": {
+		"chapters": [1]
+	},
+	"extra/allow_more_monsters.csx": {
+		"chapters": [-1]
+	},
+	"options/hit_all.csx": {}
+}
