@@ -1,0 +1,12 @@
+{
+	"mode": "append",
+	"gml_Script_dcmd_flag_used.gml": {},
+	"gml_Script_dcmd_fused.gml": {},
+	"gml_Script_dcmd_get_argv_flags.gml": {},
+	"gml_Script_dcmd_get_avf.gml": {},
+	"gml_Script_dcmd_get_flag.gml": {},
+	"gml_Script_dcmd_remove_argv_flags.gml": {},
+	"gml_Script_dconsole_exec.gml": {},
+	"gml_Script_dconsole_fetch_function.gml": {},
+	"gml_Script_dconsole_parse_cmd.gml": {}
+}

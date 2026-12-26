@@ -1,0 +1,11 @@
+{
+	"mode": "append",
+	"gml_Script_dutils_boxbound_string.gml": {},
+	"gml_Script_dutils_get_global_access_list.gml": {},
+	"gml_Script_dutils_normalize_id.gml": {},
+	"gml_Script_dutils_parse_strvar.gml": {},
+	"gml_Script_dutils_string_join.gml": {},
+	"gml_Script_dutils_string_split.gml": {},
+	"gml_Script_dutils_strend_with.gml": {},
+	"gml_Script_dutils_strstart_with.gml": {}
+}

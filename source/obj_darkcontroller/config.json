@@ -1,12 +1,6 @@
 {
 	"mode": "append",
 	"gml_name": "gml_Object_obj_darkcontroller_Step_0",
-	"chap1-2": {
-		"chapters": [1, 2]
-	},
-	"chap3+": {
-		"chapters": [-1, -2]
-	},
 	".replace_scr_debug": {
 		"chapters": [-1],
 		"actions": [

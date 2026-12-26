@@ -1,4 +1,4 @@
-if (keyboard_check(vk_shift))
+if (argument0 == "spare")
 {
     scr_spareanim();
     scr_recruit();

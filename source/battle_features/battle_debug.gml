@@ -1,16 +1,6 @@
 if (scr_debug() && !dutils_reading_kb())
 {
-    if (keyboard_check_pressed(ord("P")) && keyboard_check(vk_alt))
-    {
-        global.dpause_dialog = !global.dpause_dialog;
-
-        if (global.dpause_dialog)
-            scr_debug_print(dstr("Dialog autoskip disabled", "Autoskip des dialogues désactivé"));
-        else
-            scr_debug_print(dstr("Dialog autoskip enabled (default)", "Autoskip des dialogues activé (par défault)"));
-    }
-    
-    if (keyboard_check_pressed(ord("T")))
+    if (dkeybind_pressed("maxtp"))
     {
         if (global.tension < 250)
         {
@@ -24,12 +14,18 @@ if (scr_debug() && !dutils_reading_kb())
         }
     }
     
-    if (keyboard_check_pressed(ord("V")))
+    if (dkeybind_pressed("skip_turn"))
         scr_turn_skip();
         
-    if (keyboard_check_pressed(ord("W")))
+	if (dkeybind_pressed("end_fight"))
     {
         scr_wincombat();
         scr_debug_print(dstr("Fight skipped", "Combat passé"));
     }
+
+	if (dkeybind_pressed("end_fight_spare"))
+	{
+        scr_wincombat("spare");
+        scr_debug_print(dstr("Fight skipped", "Combat passé"));
+	}
 }

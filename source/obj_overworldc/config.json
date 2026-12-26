@@ -1,47 +1,12 @@
 {
     "gml_name": "gml_Object_obj_overworldc_Step_0",
-    
-    "gml_Object_obj_overworldc_Step_0.gml": {
-        "chapters": [1, 2],
+    ".remove_debugs": {
+        "chapters": [-1],
         "actions": [
-            {
-                "append": {
-                    "content_file": "gml_Object_obj_overworldc_Step_0.gml"
-                }
-            },
             {
                 "find_replace": {
                     "find": "if (scr_debug())",
-                    "replace": "if (scr_debug() && !dutils_reading_kb())"
-                }
-            }
-        ]
-    },
-    
-    ".chap3+": {
-        "chapters": [-1, -2],
-        "actions": [
-            {
-                "find_replace": {
-                    "find": "if (sunkus_kb_check_pressed(ord(\"L\")))",
                     "replace": "if (0)"
-                }
-            },
-            {
-                "append": {
-                    "content_file": "chap3+_debug_load"
-                }
-            },
-            {
-                "find_replace": {
-                    "find": "if (scr_debug())",
-                    "replace": "if (scr_debug() && !dutils_reading_kb())"
-                }
-            },
-            {
-                "find_replace": {
-                    "find": "if (sunkus_kb_check_pressed(ord(\"R\")))",
-                    "replace": "if (sunkus_kb_check_pressed(ord(\"R\")) && !sunkus_kb_check(vk_backspace))"
                 }
             }
         ]
