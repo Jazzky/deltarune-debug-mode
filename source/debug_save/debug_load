@@ -9,6 +9,12 @@ function scr_debug_load(arg0, arg1=false)
 		file = output_file;
 	}
 
+	var cache_truenname = global.truename;
+    var cache_othername [];
+    for (var i = 0; i < 6; i++)
+    {
+		cache_othername[i] = global.othername[i];
+    }
 	var option_flags = [8, 11, 15, 16, 17, 25, 1391];
 	var nb_cached_options = array_length(option_flags);
 	var cache_option_flags = [];
@@ -30,6 +36,12 @@ function scr_debug_load(arg0, arg1=false)
 		var cache_pocketitem = darray_copy_all(global.pocketitem);
     
 	scr_load(file);
+
+	global.truename = cache_truenname;
+    for (var i = 0; i < 6; i++)
+    {
+		global.othername[i] = cache_othername[i];
+    }
 
 	for (var i = 0; i < nb_cached_options; i++)
     {

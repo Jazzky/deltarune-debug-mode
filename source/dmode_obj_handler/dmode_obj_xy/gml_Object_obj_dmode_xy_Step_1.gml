@@ -10,6 +10,14 @@ if (destroy_timer >= 0)
     exit;
 }
 
+if (obj_persist == 1 && !pos_saved && instance_exists(sel_obj))
+{
+    x_obj = sel_obj.x;
+    y_obj = sel_obj.y;
+    depth_obj = sel_obj.depth;
+    pos_saved = true;
+}
+
 if (selmode == 0)
 {
     if (i_ex(sel_obj))
@@ -195,11 +203,23 @@ if (keyboard_check_pressed(vk_backspace))
 {
     if (selmode == 0)
     {
-        scr_debug_print(dstr("Object deleted!", "Objet supprimé !"));
-
-        with (os)
+        if (obj_persist == 1)
         {
-            instance_destroy();
+            with (os)
+            {
+                x = other.x_obj;
+                y = other.y_obj;
+                depth = other.depth_obj;
+            }
+        }
+        else
+        {
+            scr_debug_print(dstr("Object deleted!", "Objet supprimé !"));
+
+            with (os)
+            {
+                instance_destroy();
+            }
         }
     }
     else if (selmode == 1)

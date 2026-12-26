@@ -5,6 +5,11 @@ obj_spd = 5;
 destroy_timer = -1;
 flashing = 1
 inst_valid = 0;
+obj_persist = 0;
+pos_saved = false;
+x_obj = 0;
+y_obj = 0;
+depth_obj = 0;
 
 mcx = 320;
 mcy = 240;

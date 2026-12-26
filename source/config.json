@@ -12,7 +12,6 @@
         "scr_dstr",
         "scr_debug",
         "debug_save",
-        "dmode_obj_handler",
 		"obj_dkeyboard_system",
 		"dcmd",
         "obj_time",
@@ -28,6 +27,7 @@
         "battle_dialog_pause",
 		"chapter_fixes",
         "obj_dconsole_system",
-        "obj_dmenu_system"
+        "dmenu_system",
+        "dmode_obj_handler"
     ]
 }

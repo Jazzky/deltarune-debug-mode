@@ -10,12 +10,17 @@ if (inst_valid == 1)
     {
         sel_inst = _inst;
         global.interact = 1;
-        array_push(dmenu_state_history, dmenu_state);
-        array_push(dmenu_vertical_index_history, dvertical_index);
-        array_push(dmenu_horizontal_index_history, dhorizontal_index);
-        array_push(dmenu_page_index_history, dhorizontal_page);
+
+        dmenu_update_history("add");
+
         dmenu_state = "inst_manager";
-        dmenu_state_update();
-        dmenu_active = 1;
+        dvertical_index = 0;
+        dmenu_start_index = 0;
+        dhorizontal_index = 0;
+        dhorizontal_page = 0;
+        dcollapsed_categories = [];
+
+        dmenu_state_update("inst_manager");
+        dmenu_active = true;
     }
 }

@@ -6,5 +6,7 @@
 	},
 	"dmode_obj_xy/gml_Object_obj_dmode_xy_Step_1.gml": {},
 	"dmode_obj_xy/gml_Object_obj_dmode_xy_Draw_0.gml": {},
-	"dmode_obj_xy/gml_Object_obj_dmode_xy_Destroy_0.gml": {}
+	"dmode_obj_xy/gml_Object_obj_dmode_xy_Destroy_0.gml": {},
+
+	"gml_GlobalScript_dmode_validate_obj.gml": {}
 }
