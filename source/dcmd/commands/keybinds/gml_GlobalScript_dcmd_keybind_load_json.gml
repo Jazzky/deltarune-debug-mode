@@ -33,7 +33,6 @@ function dcmd_keybind_load_json(argc, argv, flags)
 		}
 
 		var cmd = "keybind_add --nosave " + _key + " " + argv_str;
-		scr_debug_print("Executing |" + cmd + "|");
 		dconsole_exec(cmd);
 		_key = ds_map_find_next(json, _key);
 	}
