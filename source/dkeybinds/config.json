@@ -1,0 +1,8 @@
+{
+	"mode": "append",
+	"gml_GlobalScript_dinit_keybinds.gml": {},
+	"gml_GlobalScript__dkeybind_get_default_keybind_list.gml": {},
+	"gml_GlobalScript_dkeybind_pressed.gml": {},
+	"gml_GlobalScript__dkeybind_simple_pressed.gml": {},
+	"gml_GlobalScript_dkeybind_update.gml": {}
+}

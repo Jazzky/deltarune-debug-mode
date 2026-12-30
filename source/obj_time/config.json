@@ -4,25 +4,13 @@
 		"mode": "replace"
 	},
 	"gml_Object_obj_time_Step_0.gml": {},
-	"chap2_mouse_debug": {
-		"chapters": [2],
+	".remove_old_debugs": {
 		"gml_name": "gml_Object_obj_time_Step_1",
 		"actions": [
 			{
 				"find_replace": {
-					"find": "if (scr_debug())",
-					"replace": "if (0)"
-				}
-			}
-		]
-	},
-	".150fps_chap2": {
-		"chapters": [2],
-		"gml_name": "gml_Object_obj_time_Step_1",
-		"actions": [
-			{
-				"append": {
-					"content_file": "chap2_150fps.gml"
+					"find": "scr_debug()",
+					"replace": "0"
 				}
 			}
 		]

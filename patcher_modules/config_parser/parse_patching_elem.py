@@ -15,6 +15,7 @@ def parse_gml_elem(keyname, file_config):
     type_predic = ""
     gml_types = [
         ['gml_GlobalScript_', 'scr'],
+        ['gml_Script_', 'scr'],
         ['gml_Object_', 'obj'], 
         ['gml_RoomCC_', 'room']
     ]

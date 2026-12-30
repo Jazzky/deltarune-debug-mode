@@ -1,4 +1,4 @@
-if (!dutils_reading_kb() && keyboard_check_pressed(ord("D")))
+if (!dutils_reading_kb() && dkeybind_pressed("toggle_dmenu"))
 {
 	dmenu_active = !dmenu_active;
 	if (dmenu_state == "")

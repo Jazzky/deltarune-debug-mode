@@ -1,0 +1,7 @@
+{
+	"mode": "append",
+	"gml_GlobalScript_dutils_clear_key.gml": {},
+	"gml_GlobalScript_dutils_kb_setters.gml": {},
+	"gml_Script_dutils_keycode_to_str.gml": {},
+	"gml_Script_dutils_str_to_keycode.gml": {}
+}

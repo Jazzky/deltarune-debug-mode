@@ -1,6 +1,6 @@
 dconsole_prefix = "[" + global.truename + "]: ";
 
-if (!dconsole_active && keyboard_check_pressed(vk_f5) && !dutils_reading_kb())
+if (!dconsole_active && !dutils_reading_kb() && dkeybind_pressed("toggle_dconsole"))
 {
 	dconsole_active = true;
 	global.interact = 1;

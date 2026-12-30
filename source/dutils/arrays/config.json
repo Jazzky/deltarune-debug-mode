@@ -1,0 +1,16 @@
+{
+	"mode": "append",
+	"gml_Script_darray.gml": {},
+	"gml_Script_darray_create.gml": {},
+	"gml_Script_darray_get.gml": {},
+	"gml_Script_darray_set.gml": {},
+	"gml_Script__darray_backset.gml": {},
+	"gml_Script_darray_copy.gml": {},
+	"gml_Script_darray_delete.gml": {},
+	"gml_Script_darray_insert.gml": {},
+	"gml_Script_darray_length.gml": {},
+	"gml_Script_darray_pop.gml": {},
+	"gml_Script_darray_push.gml": {},
+	"gml_Script_darray_resize.gml": {},
+	"gml_Script_darray_sort.gml": {}
+}
