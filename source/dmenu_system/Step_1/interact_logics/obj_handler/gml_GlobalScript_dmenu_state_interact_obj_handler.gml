@@ -28,7 +28,6 @@ function dmenu_state_interact_obj_create()
 		if (!dmode_validate_obj(obj_new))
 			exit;
 
-		global.flag[7] = 1;
 		instance_create(0, 0, obj_dmode_xy);
 
 		with (obj_dmode_xy)
@@ -43,7 +42,6 @@ function dmenu_state_interact_obj_manager()
 {
 	if (dvertical_index == 0)
 	{
-		global.flag[7] = 1;
 		instance_create(0, 0, obj_dmode_xy);
 		var _obj = sel_obj;
 
@@ -56,9 +54,12 @@ function dmenu_state_interact_obj_manager()
 
 		dmenu_active = false;
 	}
+	if (dvertical_index == 1)
+	{
+		dmenu_open_var_changer(sel_obj);
+	}
 	if (dvertical_index == 2)
 	{
-		global.flag[7] = 1;
 		instance_create(0, 0, obj_dmode_xy);
 		var obj_new = instance_create(obj_mainchara.x, obj_mainchara.y, sel_obj);
 
@@ -75,6 +76,7 @@ function dmenu_state_interact_obj_manager()
 		}
 
 		dmenu_active = false;
+		global.interact = 0;
 		scr_debug_print(dstr("Deleted all instances of ", "Toutes les instances supprimées de : ") + object_get_name(sel_obj));
 	}
 }
@@ -85,11 +87,10 @@ function dmenu_state_interact_inst_manager()
 
 	if (dvertical_index == 0)
 	{
-		scr_debug_print("Not available for now")
+		dmenu_open_var_changer(_inst);
 	}
 	if (dvertical_index == 1)
 	{
-		global.flag[7] = 1;
 		instance_create(0, 0, obj_dmode_xy);
 
 		with (obj_dmode_xy)
@@ -130,7 +131,6 @@ function dmenu_state_interact_inst_manager()
             scr_debug_print(dstr("Instance no longer exists!", "L'instance n'existe plus !"));
         }
 
-        global.flag[7] = 1;
 		instance_create(0, 0, obj_dmode_xy);
 
 		with (obj_dmode_xy)
@@ -149,6 +149,15 @@ function dmenu_state_interact_inst_manager()
 		}
 
 		dmenu_active = false;
+		global.interact = 0;
 		scr_debug_print(dstr("Instance deleted of: ", "Instance supprimée de : ") + object_get_name(sel_obj));
 	}
+}
+
+function dmenu_open_var_changer(_target)
+{
+    dvar_target = _target;
+    dvar_filter = "";
+    dvar_rows = [];
+    dmenu_state = "var_changer";
 }

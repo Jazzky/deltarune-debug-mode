@@ -12,7 +12,7 @@ function dmenu_state_interact_globals()
 		if (cur_glob[1] != -1)
 			global_name += "[" + string(dhorizontal_index) + "]";
 
-		global_value = dkeyboard_texts[0];
+		global_value = dkeyboard_texts[dhorizontal_index];
 	}
 	else {
 		global_name = dkeyboard_texts[0];

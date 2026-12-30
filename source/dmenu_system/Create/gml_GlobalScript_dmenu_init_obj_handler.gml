@@ -2,6 +2,9 @@ function dmenu_init_obj_handler()
 {
     sel_obj = noone;
     sel_inst = noone;
+    dvar_target = noone;
+    dvar_filter = "";
+    dvar_rows = [];
     obj_list = [];
     all_obj_list = [];
     var index = 0;

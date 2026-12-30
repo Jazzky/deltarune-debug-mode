@@ -46,7 +46,7 @@ function dmenu_state_update_globals()
 
 		if (dutils_reading_kb() && i == dvertical_index)
 		{
-			var _keyboard_text = dkeyboard_texts[reading_custom];
+			var _keyboard_text = dkeyboard_texts[reading_custom ? 1 : dhorizontal_index];
 			if (_keyboard_text != "" || i > 0)
 				global_value = _keyboard_text;
 		}

@@ -30,6 +30,7 @@
 	"Step_0/keyboard/gml_GlobalScript_dmenu_kb_global_changer.gml": {},
 	"Step_0/keyboard/gml_GlobalScript_dmenu_kb_warp_options.gml": {},
 	"Step_0/keyboard/gml_GlobalScript_dmenu_kb_inst_manager_spr_index.gml": {},
+	"Step_0/keyboard/gml_GlobalScript_dmenu_var_changer.gml": {},
 	"Step_0/keyboard/gml_GlobalScript_dmenu_read_keyboard.gml": {},
 
 	"Step_0/move/gml_GlobalScript_dmenu_xmove.gml": {},
@@ -69,6 +70,7 @@
 	"Step_1/update_logics/recruits/gml_GlobalScript_dmenu_state_update_recruits.gml": {},
 	"Step_1/update_logics/gml_GlobalScript_dmenu_state_update_globals.gml": {},
 	"Step_1/update_logics/obj_handler/gml_GlobalScript_dmenu_state_update_obj_handler.gml": {},
+	"Step_1/update_logics/obj_handler/gml_GlobalScript_dmenu_state_update_var_changer.gml": {},
 
 	"Step_1/interact_logics/gml_GlobalScript_dmenu_state_interact_main_menu.gml": {},
 	"Step_1/interact_logics/gml_GlobalScript_dmenu_state_interact_warp.gml": {},
@@ -84,6 +86,7 @@
 	"Step_1/interact_logics/recruits/gml_GlobalScript_dmenu_state_interact_recruits.gml": {},
 	"Step_1/interact_logics/gml_GlobalScript_dmenu_state_interact_globals.gml": {},
 	"Step_1/interact_logics/obj_handler/gml_GlobalScript_dmenu_state_interact_obj_handler.gml": {},
+	"Step_1/interact_logics/obj_handler/gml_GlobalScript_dmenu_state_interact_var_changer.gml": {},
 
 
 	"Draw/utils/gml_GlobalScript_dmenu_draw_sprite_tags.gml": {},

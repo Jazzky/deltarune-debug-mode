@@ -9,6 +9,7 @@
 	"commands/debug/gml_GlobalScript_dcmd_keyboard.gml": {},
 
 	"commands/variables/gml_GlobalScript_dcmd_set_global.gml": {},
+	"commands/variables/gml_GlobalScript_dcmd_set_var.gml": {},
 
 	"commands/fights/gml_GlobalScript_dcmd_fight.gml": {},
 	"commands/fights/extra/gml_GlobalScript_scr_monster_add.gml": {

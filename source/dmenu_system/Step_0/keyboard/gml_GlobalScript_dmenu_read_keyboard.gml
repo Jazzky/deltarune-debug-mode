@@ -49,6 +49,9 @@ function dmenu_get_keyboard_func(arg0=dmenu_state)
 		case "globals_changer":
 			return (dmenu_kb_global_changer);
 
+		case "var_changer":
+			return (dmenu_kb_var_changer);
+
 		case "inst_manager":
 			return (dmenu_kb_inst_manager_spr_index);
 
@@ -65,7 +68,7 @@ function dmenu_handle_kb()
 		x_limit = 1;
 
 	var old_horizontal = dhorizontal_index;
-	if (left_held && dhorizontal_index != 0)
+	if (left_held && dhorizontal_index != 0 && x_limit > 0)
 		dhorizontal_index--;
 
 	if (right_held && dhorizontal_index < x_limit)

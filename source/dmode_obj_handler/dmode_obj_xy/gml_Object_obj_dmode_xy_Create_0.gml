@@ -14,6 +14,8 @@ depth_obj = 0;
 mcx = 320;
 mcy = 240;
 
+global.flag[7] = 1;
+
 if (!variable_instance_exists(id, "selmode"))
 {
     selmode = 0;

@@ -8,7 +8,9 @@ if (!dconsole_active && keyboard_check_pressed(vk_f5) && !dutils_reading_kb())
 	dutils_toggle_kb(true);
 }
 
-dconsole_active &= global.interact;
+if (dconsole_active && !global.interact)
+    deactivate_menu(global.interact);
+
 if (!dconsole_active)
 	exit;
 

@@ -15,6 +15,7 @@ function _dmenuback_get_dbutton_desc_updater()
 
 		case "obj_manager":
 		case "inst_manager":
+		case "var_changer":
 			return (dmenu_dbutton_desc_obj_handler);
 	}
 

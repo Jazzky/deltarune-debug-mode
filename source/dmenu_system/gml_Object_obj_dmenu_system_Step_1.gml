@@ -120,6 +120,10 @@ function dmenu_state_update(arg0 = dmenu_state)
             dmenu_state_update_obj_manager();
             break;
 
+        case "var_changer":
+            dmenu_state_update_var_changer();
+            break;
+
         case "inst_manager":
             dmenu_state_update_inst_manager();
             break;
@@ -260,6 +264,10 @@ function dmenu_state_interact(arg0 = dmenu_state)
 
         case "obj_manager":
             dmenu_state_interact_obj_manager();
+            break;
+
+        case "var_changer":
+            dmenu_state_interact_var_changer();
             break;
 
         case "inst_manager":
