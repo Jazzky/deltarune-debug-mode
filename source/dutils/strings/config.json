@@ -7,5 +7,5 @@
 	"gml_Script_dutils_string_join.gml": {},
 	"gml_Script_dutils_string_split.gml": {},
 	"gml_Script_dutils_strend_with.gml": {},
-	"gml_Script_dutils_strstart_with.gml": {}
+	"gml_Script_dutils_strstarts_with.gml": {}
 }

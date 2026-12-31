@@ -31,5 +31,8 @@
 		"chapters": [5],
 		"mode": "append",
 		"gml_name": "gml_Object_obj_plat_player_Step_0"
-	}
+	},
+
+	"turn_skip": {},
+	"battle_dialog_pause": {}
 }

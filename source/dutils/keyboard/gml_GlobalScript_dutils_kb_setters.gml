@@ -1,5 +1,8 @@
 function dutils_reading_kb()
 {
+	if (!instance_exists(obj_dkeyboard_system))
+		return (false);
+
 	return (obj_dkeyboard_system.reading_kb);
 }
 

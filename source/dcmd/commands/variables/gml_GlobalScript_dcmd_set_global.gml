@@ -68,16 +68,16 @@ function _dcmd_set_global(arg0, arg1, arg2) // screw you gms2
 	else if (access_lst_len == 2) {
 		glob_value[lst[1]] = end_value;
 	}
-	else if (access_list_len == 3) {
+	else if (access_lst_len == 3) {
 		glob_value[lst[1]][lst[2]] = end_value;
 	}
-	else if (access_list_len == 4) {
+	else if (access_lst_len == 4) {
 		glob_value[lst[1]][lst[2]][lst[3]] = end_value;
 	}
-	else if (access_list_len == 5) {
+	else if (access_lst_len == 5) {
 		glob_value[lst[1]][lst[2]][lst[3]][lst[4]] = end_value;
 	}
-	else if (access_list_len == 6) {
+	else if (access_lst_len == 6) {
 		glob_value[lst[1]][lst[2]][lst[3]][lst[4]][lst[5]] = end_value;
 	}
 

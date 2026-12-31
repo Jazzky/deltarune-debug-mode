@@ -34,5 +34,30 @@
 				}
 			}
 		]
-    }
+    },
+
+    ".remove_debugs_overworldc": {
+        "chapters": [-1],
+        "gml_name": "gml_Object_obj_overworldc_Step_0",
+        "actions": [
+            {
+                "find_replace": {
+                    "find": "if (scr_debug())",
+                    "replace": "if (0)"
+                }
+            }
+        ]
+    },
+	".remove_debugs_darkcontroller": {
+		"chapters": [-1],
+		"gml_name": "gml_Object_obj_darkcontroller_Step_0",
+		"actions": [
+			{
+				"find_replace": {
+					"find": "if (scr_debug())",
+					"replace": "if (0)"
+				}
+			}
+		]
+	}
 }
