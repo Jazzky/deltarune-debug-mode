@@ -6,6 +6,7 @@ init_kb = function ()
 	reading_kb = false;
 	current_key = undefined;
 	pressing_special = false;
+	max_len = -1; // -1 = no limit
 
 
 	// Not that important stuff
@@ -75,10 +76,14 @@ move_cursor = function(arg0, arg1)
 add_text = function(arg0)
 {
 	var new_text = arg0;
-	var new_len = string_length(new_text);
 
 	if (is_selecting)
 		erase_cursor();
+
+	if (max_len >= 0)
+		new_text = string_copy(new_text, 1, max(0, max_len - text_len));
+
+	var new_len = string_length(new_text);
 
 	text = string_insert(new_text, text, cursor_pos + 1);
 
@@ -311,6 +316,7 @@ toggle_kb = function(arg0=undefined)
 
 	text = "";
 	keyboard_string = "";
+	max_len = -1;
 };
 
 set_cursor_pos = function(arg0=cursor_pos)

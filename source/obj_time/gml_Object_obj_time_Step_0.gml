@@ -53,6 +53,10 @@ if (scr_debug() && !dutils_reading_kb())
 		game_restart_true();
 	}
 
+	if (dkeybind_pressed("chapter_select")) {
+		scr_chapterswitch(0);
+	}
+
 	if (dkeybind_pressed("pause_dialogues")) {
 		global.dpause_dialog = !global.dpause_dialog;
 		if (global.dpause_dialog) {

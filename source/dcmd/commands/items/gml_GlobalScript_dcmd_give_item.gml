@@ -90,7 +90,7 @@ function _dcmd_fetch_item_from_name(arg0, arg1=undefined)
 
 		for (var j = 0; j < array_length(itemtype_lst); j++) {
 			var _item = itemtype_lst[j];
-			if (_item == undefined)
+			if (!is_struct(_item))
 				continue;
 
 			if (_item.item_id_name == target_name)

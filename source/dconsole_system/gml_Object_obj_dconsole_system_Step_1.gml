@@ -6,6 +6,7 @@ if (!dconsole_active && !dutils_reading_kb() && dkeybind_pressed("toggle_dconsol
 	global.interact = 1;
 	sel_history_count = 0;
 	dutils_toggle_kb(true);
+	obj_dkeyboard_system.max_len = 66;
 }
 
 if (dconsole_active && !global.interact)

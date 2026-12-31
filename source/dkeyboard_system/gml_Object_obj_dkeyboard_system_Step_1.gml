@@ -32,6 +32,7 @@ function _read_kb_key()
 
 var pressed_key = _read_kb_key();
 
+var _typed = keyboard_string;
 keyboard_string = "";
 if (pressed_key == current_key)
 	update_hold_timer();
@@ -49,6 +50,11 @@ if (scr_debug() && keyboard_check_pressed(vk_control))
 if (dkeyboard_check_shortcut())
 	exit;
 
+if (_typed != "") {
+	add_text(_typed);
+	exit;
+}
+
 if (!valid_key_input())
 	exit;
 
@@ -62,7 +68,7 @@ for (var i = 0; i < nb_special_keys; i++) {
 }
 
 if (is_char) {
-	add_text(chr(pressed_key));
+	; // added at _typed
 }
 
 else if (pressed_key == vk_left)

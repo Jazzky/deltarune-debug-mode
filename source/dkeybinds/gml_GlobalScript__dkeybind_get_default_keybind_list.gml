@@ -38,6 +38,9 @@ function _dkeybind_get_default_keybind_list()
 			"restart_game", "backspace R"
 		],
 		[
+			"chapter_select", "alt backspace R"
+		],
+		[
 			"goto_next_room", "insert", "gameplay"
 		],
 		[
